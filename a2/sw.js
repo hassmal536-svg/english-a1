@@ -1,6 +1,6 @@
 /* إنجليزي كل يوم — المستوى التاني A2/B1 — service worker */
-const CACHE = "eng-a2-v1";
-const SHELL = ["./", "./index.html", "./style.css"];
+const CACHE = "eng-a2-v2";
+const SHELL = ["./", "./index.html", "./style.css", "./data.js"];
 
 self.addEventListener("install", event => {
   event.waitUntil(
