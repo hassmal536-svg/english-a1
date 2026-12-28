@@ -325,5 +325,74 @@ const LESSONS = [
       {type:"build", prompt:"هبعته النهاردة.", answer:"I'll send it today."},
       {type:"build", prompt:"شكراً على مساعدتك.", answer:"Thanks for your help."}
     ]
+  },
+  {
+    id: "ai",
+    title: "مصطلحات الذكاء الاصطناعي والتطبيقات",
+    sub: "prompt · credits · upload · error — الكلام اللي بتقابله كل يوم",
+    dialogue: [
+      {s:"الزميل", en:"Are you using ChatGPT for the report?", ar:"بتستخدم ChatGPT في التقرير؟"},
+      {s:"فارس", b:1, en:"Yes, but I don't know what to write. I need a good prompt.", ar:"أيوه، بس مش عارف أكتب إيه. محتاج prompt كويس."},
+      {s:"الزميل", en:"Write what you want in simple words. The model understands Arabic too.", ar:"اكتب اللي عايزه بكلام بسيط. الموديل بيفهم عربي كمان."},
+      {s:"فارس", b:1, en:"OK, I'll try. ... It says: Something went wrong. Please retry.", ar:"تمام، هجرب. ... بيقول: حصل خطأ. جرب تاني."},
+      {s:"الزميل", en:"That's an error. Wait a minute and click retry. Sometimes the server is busy.", ar:"ده error. استنى دقيقة ودوس retry. ساعات السيرفر بيكون مشغول."},
+      {s:"فارس", b:1, en:"It worked. But now it says I have no credits.", ar:"اشتغل. بس دلوقتي بيقول مفيش عندي credits."},
+      {s:"الزميل", en:"Credits are your free tries. When they finish, you upgrade or wait.", ar:"الـcredits هي المحاولات المجانية. لما تخلص، ترقّي الباقة أو تستنى."},
+      {s:"فارس", b:1, en:"And how can I download the file?", ar:"وأنزّل الملف إزاي؟"},
+      {s:"الزميل", en:"Click download, or use export to save it as a PDF.", ar:"دوس download، أو استخدم export تحفظه PDF."},
+      {s:"فارس", b:1, en:"Thanks. Can I share the link with my manager?", ar:"شكراً. أقدر أشارك اللينك مع المدير؟"},
+      {s:"الزميل", en:"Yes, but check the settings first. Some files are private.", ar:"أيوه، بس راجع الـsettings الأول. بعض الملفات بتبقى خاصة."}
+    ],
+    templates: [
+      {pat:"I use ChatGPT to write emails.", slot:"write emails", alts:["fix my English","make a plan"], ar:"بستخدم ChatGPT في كتابة الإيميلات.", pron:"آي يوز شات جي بي تي تو رايت إيميلز"},
+      {pat:"I need more credits to generate videos.", slot:"generate videos", alts:["make images","use the model"], ar:"محتاج كريدت أكتر عشان أولّد فيديوهات.", pron:"آي نيد مور كريدِتس تو جِنِريت ڤيديوز"},
+      {pat:"I can't sign in to my account.", slot:"sign in", alts:["upload the file","export the video"], ar:"مش قادر أسجل دخول على حسابي.", pron:"آي كانت ساين إن تو ماي أكونت"},
+      {pat:"The free trial is over, so I have to upgrade.", slot:"upgrade", alts:["cancel","wait"], ar:"التجربة المجانية خلصت، فلازم أرقّي الباقة.", pron:"ذا فري ترايَل إز أوڤَر، سو آي هاف تو أپجريد"}
+    ],
+    phrases: [
+      {en:"Can you help me write a prompt?", ar:"تقدر تساعدني أكتب prompt؟", pron:"كان يو هيلپ مي رايت أ پرومبت", note:"prompt = الطلب اللي بتكتبه للتطبيق. كل ما يكون أوضح، الناتج أحسن."},
+      {en:"I want to generate a video.", ar:"عايز أولّد فيديو.", pron:"آي وانت تو جِنِريت أ ڤيديو", note:"generate = يولّد. نفس الكلمة في Flow وMuse وChatGPT."},
+      {en:"The app says I have no credits.", ar:"التطبيق بيقول مفيش كريدت.", pron:"ذي أپ سيز آي هاف نو كريدِتس", note:"credits = رصيد الاستخدام. بتخلص في التطبيقات المجانية."},
+      {en:"Something went wrong. I'll retry.", ar:"حصل خطأ. هجرب تاني.", pron:"سَمثينج وِنت رونج، آيل ريتري", note:"retry = يعيد المحاولة. أسهل من إنك تقفل التطبيق."},
+      {en:"How can I download the file?", ar:"أنزّل الملف إزاي؟", pron:"هاو كان آي داونلود ذا فايل", note:"download = ينزّل. upload = يرفع."},
+      {en:"I need to sign in first.", ar:"محتاج أسجل دخول الأول.", pron:"آي نيد تو ساين إن فيرست", note:"sign in / log in = دخول. sign out = خروج."},
+      {en:"Can I share this link?", ar:"أقدر أشارك اللينك ده؟", pron:"كان آي شير ذِس لينك", note:"share = يشارك. link = اللينك."},
+      {en:"I want to cancel my subscription.", ar:"عايز ألغي الاشتراك.", pron:"آي وانت تو كانسِل ماي سَبسكريپشِن", note:"subscription = اشتراك. cancel = يلغي. upgrade = يرقّي الباقة."}
+    ],
+    vocab: [
+      {en:"prompt", ar:"الأمر / الطلب اللي بتكتبه", pron:"پرومبت"},
+      {en:"generate", ar:"يولّد", pron:"جِنِريت"},
+      {en:"model", ar:"الموديل / النموذج", pron:"مودِل"},
+      {en:"credits", ar:"رصيد الاستخدام", pron:"كريدِتس"},
+      {en:"output", ar:"الناتج", pron:"آوتپوت"},
+      {en:"input", ar:"المُدخل", pron:"إنپوت"},
+      {en:"upload", ar:"يرفع ملف", pron:"أپلود"},
+      {en:"download", ar:"ينزّل ملف", pron:"داونلود"},
+      {en:"sign in", ar:"تسجيل دخول", pron:"ساين إن"},
+      {en:"sign out", ar:"تسجيل خروج", pron:"ساين آوت"},
+      {en:"account", ar:"حساب", pron:"أكونت"},
+      {en:"settings", ar:"الإعدادات", pron:"سِتِنجز"},
+      {en:"subscription", ar:"اشتراك", pron:"سَبسكريپشِن"},
+      {en:"free trial", ar:"تجربة مجانية", pron:"فري ترايَل"},
+      {en:"upgrade", ar:"يرقّي الباقة", pron:"أپجريد"},
+      {en:"cancel", ar:"يلغي", pron:"كانسِل"},
+      {en:"error", ar:"خطأ", pron:"إيرور"},
+      {en:"retry", ar:"يعيد المحاولة", pron:"ريتري"},
+      {en:"render", ar:"يعالج / يطلّع الفيديو", pron:"رِندَر"},
+      {en:"export", ar:"يصدّر", pron:"إكسپورت"},
+      {en:"edit", ar:"يعدّل", pron:"إدِت"},
+      {en:"share", ar:"يشارك", pron:"شير"},
+      {en:"link", ar:"رابط / لينك", pron:"لينك"}
+    ],
+    quiz: [
+      {type:"mcq", q:"يعني إيه «prompt»؟", sub:"اختار المعنى الصح", options:["الطلب اللي بتكتبه للتطبيق","اسم التطبيق","نوع من الملفات"], answer:0},
+      {type:"mcq", q:"التطبيق قال «Something went wrong». تعمل إيه؟", sub:"اختار الرد الصح", options:["أدوس retry وأجرب تاني","أمسح التطبيق","أدفع فلوس"], answer:0},
+      {type:"mcq", q:"«You have no credits» معناها إيه؟", sub:"اختار المعنى الصح", options:["رصيد الاستخدام خلص","النت وقع","الحساب اتقفل"], answer:0},
+      {type:"write", q:"ترجم الجملة للإنجليزي", sub:"I want to … the file. (أنزّل الملف)", prompt:"أنزّل الملف.", accept:["download the file","i want to download the file"]},
+      {type:"mcq", q:"عايز توقف الاشتراك، تقول إيه؟", sub:"اختار الجملة الصح", options:["I want to cancel my subscription.","I want to upgrade my subscription.","I want to download my subscription."], answer:0},
+      {type:"mcq", q:"«Can I share this link?» معناها إيه؟", sub:"اختار الترجمة الصح", options:["أقدر أشارك اللينك ده؟","أقدر أمسح اللينك ده؟","أقدر أفتح اللينك ده؟"], answer:0},
+      {type:"build", prompt:"عايز أولّد فيديو.", answer:"I want to generate a video."},
+      {type:"build", prompt:"التطبيق بيقول مفيش كريدت.", answer:"The app says I have no credits."}
+    ]
   }
 ];
