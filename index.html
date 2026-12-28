@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f7a6c">
+<meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="description" content="تطبيق بسيط لتعلم الإنجليزي من مستوى A1 — كلمات، جمل، نطق، وتمارين.">
@@ -437,7 +438,7 @@ function renderHome(){
   const totalWords = LESSONS.reduce((a,l) => a + l.words.length, 0);
   const pct = Math.round((doneCount / total) * 100);
 
-  $("progBar").style.width = Math.max(pct, learned ? 4 : 0) + "%";
+  $("progBar").style.width = pct + "%";
   $("progLabel").textContent = arNum(doneCount) + " من " + arNum(total) + " دروس";
   $("statWords").textContent = arNum(learned);
   $("statDone").textContent = arNum(doneCount);
@@ -524,9 +525,6 @@ function openLesson(i){
       };
     });
   }
-  // mark words as seen
-  l.words.forEach(w => { state.words[w.en] = 1; });
-  state.updated = Date.now(); save();
 }
 
 function startQuiz(){
