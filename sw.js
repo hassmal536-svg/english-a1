@@ -1,5 +1,5 @@
 /* إنجليزي كل يوم — A1 — service worker */
-const CACHE = "eng-a1-v3";
+const CACHE = "eng-a1-v4";
 const SHELL = ["./", "./index.html"];
 
 self.addEventListener("install", event => {
@@ -25,7 +25,7 @@ self.addEventListener("fetch", event => {
   if (req.mode === "navigate") {
     event.respondWith((async () => {
       try {
-        const res = await fetch(req);
+        const res = await fetch(req, { cache: "no-store" });
         if (res && res.status === 200) {
           const copy = res.clone();
           caches.open(CACHE).then(c => c.put("./index.html", copy));
