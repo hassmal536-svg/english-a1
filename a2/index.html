@@ -351,9 +351,10 @@ function openLesson(i){
 
   const btn = document.createElement("button");
   btn.className = "btn";
-  btn.textContent = "خلصت الجُمل — ابدأ التمرين";
+  btn.style.margin = "14px 0 6px";
+  btn.textContent = "خلصت الكلام — ابدأ التمرين";
   btn.onclick = startQuiz;
-  box.appendChild(btn);
+  $("vocabCard").appendChild(btn);
 
   const markLine = idx => {
     dbox.querySelectorAll(".dlg-line").forEach(el => el.classList.remove("on"));
