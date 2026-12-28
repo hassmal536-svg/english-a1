@@ -211,7 +211,7 @@
             <p>دروس قصيرة · من غير تعقيد</p>
           </div>
         </div>
-        <span class="badge">A1</span>
+        <span class="badge">4 دروس</span>
       </div>
       <p class="hello">أهلاً يا <b>فارس</b> 👋 خلّينا نبدأ بكلمة واحدة النهاردة.</p>
     </div>
@@ -271,7 +271,8 @@
       <div class="card result">
         <div class="big" id="resEmoji">🎉</div>
         <h3 id="resTitle">خلصت الدرس!</h3>
-        <div class="score-ring" id="resScore">٤ / ٥</div>
+        <div class="score-ring" id="resScore">0 / 5</div>
+        <p id="resPct" style="font-weight:700;color:#0f7a6c;margin-bottom:6px"></p>
         <p id="resMsg">تمام كده. كرّر الدرس بكرة الصبح وثبّت الكلمات.</p>
         <button class="btn" id="nextBtn">الدرس اللي بعده</button>
         <button class="btn ghost" id="againBtn">أعد الدرس</button>
@@ -392,7 +393,7 @@ try { const raw = localStorage.getItem(KEY); if (raw) state = Object.assign(stat
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
 
 const AR = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
-const arNum = n => String(n).replace(/[0-9]/g, d => AR[+d]);
+const arNum = n => String(n);
 
 /* ================= صوت ================= */
 let voices = [];
@@ -457,7 +458,8 @@ function renderHome(){
     b.setAttribute("aria-label", "افتح درس " + l.title);
     b.innerHTML =
       '<div class="num">' + (isDone ? "✓" : arNum(i+1)) + '</div>' +
-      '<div class="txt"><b>' + l.title + '</b><small>' + l.words.length + ' كلمة · ' + l.sub + '</small></div>' +
+      '<div class="txt"><b>' + l.title + '</b><small>' + l.words.length + ' كلمة' +
+        (isDone && st && st.total ? ' · نتيجتك ' + st.score + '/' + st.total : ' · ' + l.sub) + '</small></div>' +
       '<span class="chip ' + (isDone ? "done" : (isNow ? "now" : "new")) + '">' +
         (isDone ? "خلصته" : (isNow ? "ابدأ" : "جديد")) + '</span>' +
       '<span class="arrow">‹</span>';
@@ -477,6 +479,8 @@ function openLesson(i){
   $("lesTitle").textContent = l.title;
   $("lesSub").textContent = l.words.length + " كلمة · " + l.quiz.length + " أسئلة";
   $("wordsTitle").textContent = "الكلمات";
+  $("wordsTitle").classList.remove("hidden");
+  $("wordList").classList.remove("hidden");
   $("quizWrap").classList.add("hidden");
   $("resultWrap").classList.add("hidden");
   $("miniBar").style.width = "8%";
@@ -528,6 +532,7 @@ function openLesson(i){
 function startQuiz(){
   cur.quizIndex = 0; cur.score = 0;
   $("wordList").classList.add("hidden");
+  $("wordsTitle").classList.add("hidden");
   $("quizWrap").classList.remove("hidden");
   $("miniBar").style.width = "45%";
   renderQuestion();
@@ -626,9 +631,11 @@ function finishLesson(){
   state.updated = Date.now(); save();
 
   $("quizWrap").classList.add("hidden");
+  $("wordsTitle").classList.add("hidden");
   const res = $("resultWrap"); res.classList.remove("hidden");
   $("miniBar").style.width = "100%";
   $("resScore").textContent = arNum(score) + " / " + arNum(total);
+  $("resPct").textContent = arNum(pct) + "٪ إجابات صح · " + arNum(l.words.length) + " كلمة";
   let emoji = "🎉", title = "تمام كده!", msg = "كرّر الدرس بكرة الصبح وثبّت الكلمات.";
   if (pct === 100){ emoji = "🏆"; title = "كامل العدد!"; msg = "كل الإجابات صح. الدرس ده بقى ليك."; }
   else if (pct >= 60){ emoji = "👏"; title = "شغل حلو"; msg = "راجع الكلمات اللي غلطت فيها ودوس «أعد الدرس»."; }
