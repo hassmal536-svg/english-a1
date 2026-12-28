@@ -1,5 +1,5 @@
 /* إنجليزي كل يوم — A1 — service worker */
-const CACHE = "eng-a1-v2";
+const CACHE = "eng-a1-v3";
 const SHELL = ["./", "./index.html"];
 
 self.addEventListener("install", event => {
@@ -23,13 +23,19 @@ self.addEventListener("fetch", event => {
   if (url.origin !== location.origin) return;
 
   if (req.mode === "navigate") {
-    event.respondWith(
-      caches.match("./index.html").then(hit => hit || fetch(req).then(res => {
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put("./index.html", copy));
+    event.respondWith((async () => {
+      try {
+        const res = await fetch(req);
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(CACHE).then(c => c.put("./index.html", copy));
+        }
         return res;
-      }).catch(() => caches.match("./")))
-    );
+      } catch (e) {
+        const hit = await caches.match("./index.html");
+        return hit || (await caches.match("./")) || Response.error();
+      }
+    })());
     return;
   }
 
