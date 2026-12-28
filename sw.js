@@ -1,5 +1,5 @@
 /* إنجليزي كل يوم — A1 — service worker */
-const CACHE = "eng-a1-v4";
+const CACHE = "eng-a1-v5";
 const SHELL = ["./", "./index.html"];
 
 self.addEventListener("install", event => {

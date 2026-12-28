@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f7a6c">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="المستوى التاني — حوارات وجمل كاملة وشغل ومقابلات (A2/B1).">
+<title>إنجليزي كل يوم — المستوى التاني A2/B1</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f7a6c'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='26' font-weight='bold' fill='white' text-anchor='middle'%3EA2%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ---------- المستوى التاني: إضافات ---------- */
+  .levels{display:flex; gap:9px; margin-top:16px}
+  .lvl{
+    flex:1; display:flex; align-items:center; justify-content:center; gap:7px;
+    padding:10px 8px; border-radius:13px; font-size:13.5px; font-weight:700; text-decoration:none;
+    background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25); color:#fff;
+  }
+  .lvl.on{background:#fff; color:var(--teal-dark); border-color:#fff}
+  .lvl span.small{font-weight:600; font-size:12px; opacity:.85}
+
+  .dlg-line{
+    display:flex; gap:10px; padding:12px 0; border-bottom:1px dashed var(--line);
+    align-items:flex-start; transition:background .2s ease;
+  }
+  .dlg-line:last-child{border-bottom:none}
+  .dlg-line.on{background:#f2f8f6; border-radius:12px; padding-inline:8px}
+  .dlg-line .who{
+    flex:0 0 62px; font-size:11.5px; font-weight:800; color:var(--teal-dark);
+    background:var(--teal-tint); border-radius:9px; padding:4px 6px; text-align:center; margin-top:2px;
+  }
+  .dlg-line .who.b{background:#f1eee6; color:#6b6252}
+  .dlg-body{flex:1; min-width:0}
+  .dlg-en{font-size:15.5px; font-weight:650; line-height:1.45}
+  .dlg-ar{font-size:13px; color:var(--ink-soft); margin-top:2px}
+  .dlg-line .speak.small{flex:0 0 34px; height:34px; font-size:14px}
+
+  .phrase-note{
+    margin-top:9px; padding:8px 11px; background:#fdfaf2; border:1px dashed #e2d6bd;
+    border-radius:11px; font-size:12.5px; color:#6d5f45;
+  }
+  .phrase-en{font-size:17px; font-weight:700; line-height:1.4}
+  .play-all{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    width:100%; padding:11px; margin:12px 0 0; border-radius:14px;
+    border:1.5px solid #cfe6e1; background:var(--teal-tint); color:var(--teal-dark);
+    font-size:14.5px; font-weight:750;
+  }
+  .play-all:active{background:#d5eae5}
+  .sec-head{display:flex; align-items:center; justify-content:space-between; margin:22px 2px 10px}
+  .sec-head .section-title{margin:0}
+  .sec-head small{font-size:12px; color:var(--ink-soft)}
+</style>
+</head>
+<body>
+
+<!-- ============ HOME ============ -->
+<main id="home">
+  <header class="app">
+    <div class="wrap">
+      <div class="head-row">
+        <div class="brand">
+          <div class="logo">A2</div>
+          <div>
+            <h1>إنجليزي كل يوم</h1>
+            <p>المستوى التاني · حوارات وجمل كاملة</p>
+          </div>
+        </div>
+        <span class="badge">6 دروس</span>
+      </div>
+      <div class="levels">
+        <a class="lvl" href="../index.html">المستوى الأول <span class="small">A1</span></a>
+        <a class="lvl on" href="./">المستوى التاني <span class="small">A2/B1</span></a>
+      </div>
+      <p class="hello">أهلاً يا <b>فارس</b> 👋 هنا بقى كلام كامل: حوار، وجُمل إنت اللي بتقولها.</p>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="card prog-card">
+      <div class="prog-top">
+        <strong>تقدّمك</strong>
+        <span id="progLabel">٠ من ٦ دروس</span>
+      </div>
+      <div class="bar"><i id="progBar"></i></div>
+      <div class="prog-stats">
+        <div class="stat"><b id="statPhrases">٠</b><small>جُمل اتعلمتها</small></div>
+        <div class="stat"><b id="statDone">٠</b><small>درس خلصته</small></div>
+        <div class="stat"><b id="statScore">—</b><small>متوسط التمارين</small></div>
+      </div>
+    </section>
+
+    <div class="section-title">الدروس</div>
+    <div id="lessonList"></div>
+
+    <div class="tip">
+      <span style="font-size:18px">💡</span>
+      <div><b>طريقة الشغل هنا:</b> اسمع الحوار الأول من غير ما تقرا، وبعدين اسمع سطر سطر. بعد كده اقرا الجُمل بصوت عالي، وفي الآخر اعمل التمرين. الدرس بيخلص لما تجيب ٤ من ٥.</div>
+    </div>
+    <p class="offline-note">التطبيق شغّال من غير نت بعد أول فتح.</p>
+  </div>
+  <footer class="foot">إنجليزي كل يوم · المستوى التاني A2/B1</footer>
+</main>
+
+<!-- ============ LESSON ============ -->
+<main id="lesson" class="hidden">
+  <div class="topbar">
+    <div class="wrap">
+      <div class="row">
+        <button class="icon-btn" id="backBtn" aria-label="رجوع">→</button>
+        <div style="flex:1">
+          <h2 id="lesTitle">—</h2>
+          <small id="lesSub">—</small>
+        </div>
+        <button class="icon-btn" id="listBtn" aria-label="الجمل">Aa</button>
+      </div>
+      <div class="mini-bar"><i id="miniBar"></i></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="sec-head" id="dlgHead">
+      <div class="section-title" id="dlgTitle">الحوار</div>
+      <small id="dlgCount">—</small>
+    </div>
+    <div class="card" id="dlgCard" style="padding:6px 15px">
+      <div id="dlgList"></div>
+      <button class="play-all" id="playAll">▶ اسمع الحوار كله</button>
+    </div>
+
+    <div class="sec-head" id="phHead">
+      <div class="section-title" id="wordsTitle">جُمل تقولها بنفسك</div>
+      <small id="phCount">—</small>
+    </div>
+    <div id="wordList"></div>
+
+    <div id="quizWrap" class="hidden">
+      <div class="section-title">تمرين الدرس</div>
+      <div id="quizBox"></div>
+    </div>
+
+    <div id="resultWrap" class="hidden">
+      <div class="card result">
+        <div class="big" id="resEmoji">🎉</div>
+        <h3 id="resTitle">خلصت الدرس!</h3>
+        <div class="score-ring" id="resScore">0 / 5</div>
+        <p id="resPct" style="font-weight:700;color:#0f7a6c;margin-bottom:6px"></p>
+        <p id="resMsg">تمام كده. كرّر الدرس بكرة الصبح وثبّت الجُمل.</p>
+        <button class="btn" id="nextBtn">الدرس اللي بعده</button>
+        <button class="btn ghost" id="againBtn">أعد الدرس</button>
+        <button class="btn ghost" id="homeBtn">رجوع للرئيسية</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+/* ================= البيانات ================= */
+const LESSONS = [
+  {
+    id: "site",
+    title: "في موقع البناء",
+    sub: "كلام المشرف والزمايل في الشغل",
+    dialogue: [
+      {s:"المشرف", en:"Good morning, Ahmed. Are you ready for today?", ar:"صباح الخير يا أحمد. جاهز لليوم؟"},
+      {s:"فارس", b:1, en:"Good morning, sir. Yes, I'm ready.", ar:"صباح الخير يا باشمهندس. أيوه، جاهز."},
+      {s:"المشرف", en:"Take the tools to the third floor, please.", ar:"خُد العدة للدور التالت لو سمحت."},
+      {s:"فارس", b:1, en:"OK. Do we have enough cement?", ar:"تمام. عندنا أسمنت كفاية؟"},
+      {s:"المشرف", en:"No, we need more. Ask the store man.", ar:"لأ، محتاجين أكتر. اطلب من أمين المخزن."},
+      {s:"فارس", b:1, en:"I'll ask him now. And how many workers are here today?", ar:"هطلب منه دلوقتي. وكام عامل موجود النهاردة؟"},
+      {s:"المشرف", en:"Twelve. Two of them are late.", ar:"اتناشر. اتنين منهم اتأخروا."},
+      {s:"المشرف", en:"Be careful with the machine. It's dangerous.", ar:"خد بالك من الماكينة. هي خطيرة."},
+      {s:"فارس", b:1, en:"Don't worry. I always wear gloves and a helmet.", ar:"متقلقش. أنا دايمًا لابس جوانتي وخوذة."},
+      {s:"المشرف", en:"Good. We finish at seven, and we have a break at noon.", ar:"كده تمام. بنخلص الساعة سبعة، وعندنا بريك الضهر."}
+    ],
+    phrases: [
+      {en:"Hand me the hammer, please.", ar:"ناولني الشاكوش لو سمحت.", pron:"هاند مي ذا هامَر بليز", note:"«Hand me» = ناولني. تنفع مع أي حاجة: hand me the keys / the paper."},
+      {en:"Be careful, the floor is wet.", ar:"خد بالك، الأرض مبلولة.", pron:"بي كيرفُل، ذا فلور إز وِت", note:"أول كلمة في أي تحذير في الورشة."},
+      {en:"It's not ready yet.", ar:"لسه مش جاهز.", pron:"إتس نوت ريدي يت", note:"«yet» في الآخر معناها «لسه» في النفي."},
+      {en:"I'll finish it in ten minutes.", ar:"هخلصه في عشر دقايق.", pron:"آيل فينِش إت إن تِن مِنِتس", note:"I'll = I will، للخطط القريبة."},
+      {en:"We need more cement.", ar:"محتاجين أسمنت أكتر.", pron:"وي نيد مور سِمِنت", note:"مفردات الموقع: cement أسمنت، steel حديد، bricks طوب، sand رمل."},
+      {en:"Where is the safety helmet?", ar:"فين خوذة الأمان؟", pron:"وير إز ذا سيفتي هِلمِت", note:"safety = أمان. safety boots جزمة أمان."},
+      {en:"Can you help me with this?", ar:"تقدر تساعدني في ده؟", pron:"كان يو هيلپ مي وِذ ذِس", note:"أسهل طريقة تطلب مساعدة من غير لف ودوران."},
+      {en:"The machine is not working.", ar:"الماكينة مش شغالة.", pron:"ذا مَشين إز نوت ويركينج", note:"not working = مش شغالة. تنفع للماكينة والنت والموبايل."}
+    ],
+    quiz: [
+      {type:"mcq", q:"يعني إيه «Hand me the hammer, please»؟", sub:"اختار المعنى الصح", options:["ناولني الشاكوش لو سمحت","الشاكوش مش موجود","خُد الشاكوش معاك"], answer:0},
+      {type:"mcq", q:"المشرف قال «Be careful, the floor is wet». ترد بإيه؟", sub:"اختار الرد الطبيعي", options:["Thanks, I'll watch my step.","Yes, I'm hungry.","No, thank you."], answer:0},
+      {type:"write", q:"ترجم الجملة للإنجليزي", sub:"It's … ready yet. (لسه مش جاهز)", prompt:"لسه مش جاهز.", accept:["it's not ready yet","it is not ready yet"]},
+      {type:"mcq", q:"«We need more cement» معناها إيه؟", sub:"اختار الترجمة الصح", options:["محتاجين أسمنت أكتر","الأسمنت وحش","الأسمنت في المخزن"], answer:0},
+      {type:"write", q:"ترجم الجملة للإنجليزي", sub:"The machine is not … . (الماكينة مش شغالة)", prompt:"الماكينة مش شغالة.", accept:["the machine is not working","the machine isn't working"]}
+    ]
+  },
+  {
+    id: "interview",
+    title: "مقابلة شغل IT",
+    sub: "أول ٦ جُمل بتتقال في أي مقابلة",
+    dialogue: [
+      {s:"المدير", en:"Good morning. Please, sit down.", ar:"صباح الخير. اتفضل اقعد."},
+      {s:"فارس", b:1, en:"Thank you. Nice to meet you.", ar:"شكراً. تشرفنا."},
+      {s:"المدير", en:"Tell me about yourself.", ar:"احكيلي عن نفسك."},
+      {s:"فارس", b:1, en:"I studied information systems. I'm good with computers and I learn fast.", ar:"أنا درست نظم معلومات. أنا شاطر في الكمبيوتر وبتعلم بسرعة."},
+      {s:"المدير", en:"What do you do now?", ar:"بتشتغل إيه دلوقتي؟"},
+      {s:"فارس", b:1, en:"I work in a construction company, but I want to work in IT support.", ar:"بشتغل في شركة مقاولات، بس عايز أشتغل في دعم فني IT."},
+      {s:"المدير", en:"Why do you want this job?", ar:"ليه عايز الشغلانة دي؟"},
+      {s:"فارس", b:1, en:"Because I like computers, and I want a job with a future.", ar:"لأني بحب الكمبيوتر، وعايز شغل فيه مستقبل."},
+      {s:"المدير", en:"Can you start next week?", ar:"تقدر تبدأ الأسبوع الجاي؟"},
+      {s:"فارس", b:1, en:"Yes, I can start on Sunday.", ar:"أيوه، أقدر أبدأ يوم الحد."},
+      {s:"المدير", en:"Do you have any questions for me?", ar:"عندك أي أسئلة ليّا؟"},
+      {s:"فارس", b:1, en:"Yes. What are the working hours?", ar:"أيوه. مواعيد الشغل إيه؟"}
+    ],
+    phrases: [
+      {en:"Tell me about yourself.", ar:"احكيلي عن نفسك.", pron:"تِل مي أَباوت يورسِلف", note:"سؤال مضمون في كل مقابلة. جوابه ٣ جُمل: دراستك، شغلك، وإنت عايز إيه."},
+      {en:"I'm good with computers.", ar:"أنا شاطر في الكمبيوتر.", pron:"آيم جود وِذ كَمبيوتَرز", note:"good with + حاجة = شاطر فيها. good at + skill = شاطر في مهارة."},
+      {en:"I learn fast.", ar:"بتعلم بسرعة.", pron:"آي ليرن فاست", note:"أقصر جملة تكسب بيها أي مقابلة."},
+      {en:"I have two years of experience.", ar:"عندي سنتين خبرة.", pron:"آي هاف تو ييرز أوف إكسپيريِنس", note:"experience مالها جمع. متقولش experiences."},
+      {en:"I can start next week.", ar:"أقدر أبدأ الأسبوع الجاي.", pron:"آي كان ستارت نِكست ويك", note:"can = أقدر. من غير to."},
+      {en:"What are the working hours?", ar:"مواعيد الشغل إيه؟", pron:"وَت آر ذا ويركينج آوَرس", note:"hours هنا معناها مواعيد مش «ساعات»."},
+      {en:"Could you repeat the question, please?", ar:"ممكن تعيد السؤال لو سمحت؟", pron:"كُد يو رِيپيت ذا كوِستشِن بليز", note:"أحسن من إنك تسكت. لو مفهمتش، اسأل."},
+      {en:"Thank you for your time.", ar:"شكراً على وقتك.", pron:"ثانك يو فور يور تايم", note:"تقفل بيها المقابلة وإنت واقف."}
+    ],
+    quiz: [
+      {type:"mcq", q:"«Tell me about yourself» معناها إيه في المقابلة؟", sub:"اختار المعنى الصح", options:["احكيلي عن نفسك","قولي اسمك وبس","إنت ساكن فين؟"], answer:0},
+      {type:"write", q:"ترجم الجملة للإنجليزي", sub:"I … fast. (بتعلم بسرعة)", prompt:"بتعلم بسرعة.", accept:["i learn fast","i learn quickly"]},
+      {type:"mcq", q:"«Can you start next week?» ترد بإيه؟", sub:"اختار الرد الصح", options:["Yes, I can start on Sunday.","Yes, I like next week.","No, I am next week."], answer:0},
+      {type:"mcq", q:"عايز تسأل عن مواعيد الشغل، تقول إيه؟", sub:"اختار السؤال الصح", options:["What are the working hours?","How much is the work?","Where is the work?"], answer:0},
+      {type:"write", q:"ترجم الجملة للإنجليزي", sub:"I have two years of … . (عندي سنتين خبرة)", prompt:"عندي سنتين خبرة.", accept:["i have two years of experience","i have 2 years of experience","i have two years' experience"]}
+    ]
+  },
+  {
+    id: "transport",
+    title: "مواصلات",
+    sub: "أتوبيس ومترو، وتسأل عن الطريق",
+    dialogue: [
+      {s:"فارس", b:1, en:"Excuse me, which bus goes to the metro station?", ar:"لو سمحت، أنهي أتوبيس بيروح محطة المترو؟"},
+      {s:"الراجل", en:"Number twelve, but it's late today.", ar:"رقم اتناشر، بس متأخر النهاردة."},
+      {s:"فارس", b:1, en:"How much is the ticket?", ar:"التذكرة بكام؟"},
+      {s:"الراجل", en:"Seven pounds.", ar:"سبعة جنيه."},
+      {s:"فارس", b:1, en:"And how long does it take to Maamoura?", ar:"وبياخد وقت قد إيه للمعمورة؟"},
+      {s:"الراجل", en:"About twenty minutes.", ar:"حوالي عشرين دقيقة."},
+      {s:"فارس", b:1, en:"Where do I get off?", ar:"أنزل فين؟"},
+      {s:"الراجل", en:"Get off after the bridge. I'll tell you.", ar:"انزل بعد الكوبري. أنا هقولك."},
+      {s:"فارس", b:1, en:"Thank you very much.", ar:"شكراً جزيلاً."}
+    ],
+    phrases: [
+      {en:"How do I get to the station?", ar:"أوصل للمحطة إزاي؟", pron:"هاو دو آي جِت تو ذا ستِيشِن", note:"أهم سؤال في أي مكان جديد. بدّلها: the hospital / the market."},
+      {en:"Which bus goes to Maamoura?", ar:"أنهي أتوبيس بيروح المعمورة؟", pron:"وِتش بَس جوز تو معمورة", note:"which = أنهي (لما تختار من كام حاجة)."},
+      {en:"How much is the ticket?", ar:"التذكرة بكام؟", pron:"هاو مَتش إز ذا تِكِت", note:"How much للسعر، How many للعدد."},
+      {en:"How long does it take?", ar:"بياخد وقت قد إيه؟", pron:"هاو لونج دَز إت تيك", note:"How long = قد إيه في الوقت، مش في الطول."},
+      {en:"Where do I get off?", ar:"أنزل فين؟", pron:"وير دو آي جِت أوف", note:"get off للأتوبيس والمترو، get out للعربية."},
+      {en:"I'm lost. Can you help me?", ar:"أنا تايه، ممكن تساعدني؟", pron:"آيم لوست، كان يو هيلپ مي", note:"جملة تنقذك في أي مدينة."},
+      {en:"Is it far from here?", ar:"بعيد من هنا؟", pron:"إز إت فار فرُم هير", note:"الرد: No, it's five minutes on foot."},
+      {en:"Stop here, please.", ar:"قف هنا لو سمحت.", pron:"ستوپ هير بليز", note:"للتاكسي والتوك توك."}
+    ],
+    quiz: [
+      {type:"mcq", q:"«How long does it take?» معناها إيه؟", sub:"اختار المعنى الصح", options:["بياخد وقت قد إيه؟","بكام؟","بيروح فين؟"], answer:0},
+      {type:"write", q:"ترجم الجملة للإنجليزي", sub:"Where do I get … ? (أنزل فين؟)", prompt:"أنزل فين؟", accept:["where do i get off"]},
+      {type:"mcq", q:"عايز تعرف سعر التذكرة، تسأل إزاي؟", sub:"اختار السؤال الصح", options:["How much is the ticket?","How many is the ticket?","How long is the ticket?"], answer:0},
+      {type:"mcq", q:"«Is it far from here?» معناها إيه؟", sub:"اختار الترجمة الصح", options:["بعيد من هنا؟","قريب من هنا؟","هنا فين؟"], answer:0},
+      {type:"write", q:"ترجم الجملة للإنجليزي", sub:"I'm … , can you help me? (أنا تايه، ممكن تساعدني؟)", prompt:"أنا تايه، ممكن تساعدني؟", accept:["i'm lost can you help me","i am lost can you help me"]}
+    ]
+  },
+  {
+    id: "cafe",
+    title: "كافيه ومطعم",
+    sub: "تطلب أكل وتدفع من غير ما تتلخبط",
+    dialogue: [
+      {s:"الويتر", en:"Good evening. How many people?", ar:"مساء الخير. كام فرد؟"},
+      {s:"فارس", b:1, en:"A table for one, please.", ar:"طرابيزة لفرد واحد لو سمحت."},
+      {s:"الويتر", en:"This way, sir. Here is the menu.", ar:"اتفضل من هنا. ده المنيو."},
+      {s:"فارس", b:1, en:"Thank you. What do you recommend?", ar:"شكراً. تنصحني بإيه؟"},
+      {s:"الويتر", en:"The grilled chicken is very good today.", ar:"الفراخ المشوية حلوة جداً النهاردة."},
+      {s:"فارس", b:1, en:"OK. One grilled chicken and a Pepsi, please.", ar:"تمام. فرخة مشوية وبيبسي لو سمحت."},
+      {s:"الويتر", en:"For here or takeaway?", ar:"هنا ولا تيك أواي؟"},
+      {s:"فارس", b:1, en:"For here, please. And without salad.", ar:"هنا لو سمحت. ومن غير سلطة."},
+      {s:"فارس", b:1, en:"The bill, please. Can I pay by card?", ar:"الحساب لو سمحت. أقدر أدفع بالكارت؟"},
+      {s:"الويتر", en:"Of course. It was delicious, right?", ar:"طبعاً. كان لذيذ، صح؟"},
+      {s:"فارس", b:1, en:"Yes, it was delicious. Thank you.", ar:"أيوه، كان لذيذ. شكراً."}
+    ],
+    phrases: [
+      {en:"A table for two, please.", ar:"طرابيزة لاتنين لو سمحت.", pron:"أ تيبِل فور تو بليز", note:"for + العدد. for four لأربعة أفراد."},
+      {en:"Can I see the menu?", ar:"ممكن أشوف المنيو؟", pron:"كان آي سي ذا مِنيو", note:"أدب الطلب: Can I… / Could I…"},
+      {en:"What do you recommend?", ar:"تنصحني بإيه؟", pron:"وَت دو يو رِكُمِند", note:"تخلي الويتر يختار لك، وبتبان محترم."},
+      {en:"I'd like a cup of tea, please.", ar:"عايز كوباية شاي لو سمحت.", pron:"آيد لايك أ كَپ أوف تي بليز", note:"I'd like أرقى من I want. استخدمها دايمًا."},
+      {en:"Without sugar, please.", ar:"من غير سكر لو سمحت.", pron:"وِذآوت شوجَر بليز", note:"without = من غير. without ice من غير تلج."},
+      {en:"For here or takeaway?", ar:"هنا ولا تيك أواي؟", pron:"فور هير أو تيك أواي", note:"ده سؤال الويتر. ردّك: For here / Takeaway."},
+      {en:"The bill, please.", ar:"الحساب لو سمحت.", pron:"ذا بِل بليز", note:"في أمريكا بيقولوا the check."},
+      {en:"Can I pay by card?", ar:"أقدر أدفع بالكارت؟", pron:"كان آي بي باي كارد", note:"by card / in cash."},
+      {en:"It was delicious, thank you.", ar:"كان لذيذ، شكراً.", pron:"إت واز دِليشِس، ثانك يو", note:"delicious للأكل. tasty أخف منها."}
+    ],
+    quiz: [
+      {type:"mcq", q:"عايز الحساب، تقول إيه؟", sub:"اختار الجملة الصح", options:["The bill, please.","The menu, please.","The table, please."], answer:0},
+      {type:"mcq", q:"«What do you recommend?» معناها إيه؟", sub:"اختار المعنى الصح", options:["تنصحني بإيه؟","عايز تاكل إيه؟","بتشتغل فين؟"], answer:0},
+      {type:"write", q:"ترجم الجملة للإنجليزي", sub:"I'd like a cup of tea, please. (عايز كوباية شاي لو سمحت)", prompt:"عايز كوباية شاي لو سمحت.", accept:["i'd like a cup of tea please","i would like a cup of tea please","a cup of tea please","i want a cup of tea please"]},
+      {type:"mcq", q:"الويتر سأل «For here or takeaway?» وإنت عايز تاكل في المكان. ترد بإيه؟", sub:"اختار الرد الصح", options:["For here, please.","Takeaway, please.","The bill, please."], answer:0},
+      {type:"write", q:"ترجم الجملة للإنجليزي", sub:"… sugar, please. (من غير سكر لو سمحت)", prompt:"من غير سكر لو سمحت.", accept:["without sugar please","no sugar please"]}
+    ]
+  },
+  {
+    id: "phone",
+    title: "مكالمة تليفون",
+    sub: "تكلّم وتسمع وتاخد رسالة",
+    dialogue: [
+      {s:"فارس", b:1, en:"Hello, this is Fares from Orascom. Can I speak to Mr. Khaled?", ar:"ألو، أنا فارس من أوراسكوم. ممكن أكلم أستاذ خالد؟"},
+      {s:"السكرتيرة", en:"Hold on a second, please.", ar:"استنى لحظة لو سمحت."},
+      {s:"السكرتيرة", en:"Sorry, he's in a meeting. Can I take a message?", ar:"آسفة، هو في اجتماع. أجيبله رسالة؟"},
+      {s:"فارس", b:1, en:"Yes, please tell him I called about the report.", ar:"أيوه، قوليله إني اتصلت بخصوص التقرير."},
+      {s:"السكرتيرة", en:"Can you repeat that, please? The line is bad.", ar:"ممكن تعيد تاني لو سمحت؟ الخط وحش."},
+      {s:"فارس", b:1, en:"Sure. My name is Fares, and I'm calling about the report.", ar:"أكيد. اسمي فارس، وبتصل بخصوص التقرير."},
+      {s:"السكرتيرة", en:"OK, I'll tell him. Thanks for calling.", ar:"تمام، هقوله. شكراً على اتصالك."},
+      {s:"فارس", b:1, en:"Thank you. Have a good day.", ar:"شكراً. يوم سعيد."}
+    ],
+    phrases: [
+      {en:"Hello, this is Fares speaking.", ar:"ألو، أنا فارس.", pron:"هَلّو، ذِس إز فارس سپيكينج", note:"في التليفون بنقول this is، مش I am."},
+      {en:"Can I speak to Mr. Khaled, please?", ar:"ممكن أكلم أستاذ خالد؟", pron:"كان آي سپيك تو مستر خالد بليز", note:"Mr. للراجل، Mrs. للمتزوجة، Ms. لأي ست."},
+      {en:"Hold on a second, please.", ar:"استنى لحظة لو سمحت.", pron:"هولد أون أ سِكِند بليز", note:"نفس معنى wait a moment."},
+      {en:"Can you repeat that, please?", ar:"ممكن تعيد تاني لو سمحت؟", pron:"كان يو رِيپيت ذَت بليز", note:"لو الخط وحش، الجملة دي أهم من أي كلمة."},
+      {en:"Sorry, I can't hear you.", ar:"آسف، مش سامعك.", pron:"سوري، آي كانت هير يو", note:"hear = يسمع، listen = يستمع بانتباه."},
+      {en:"Can I take a message?", ar:"أجيبله رسالة؟", pron:"كان آي تيك أ مِسِج", note:"take a message = ياخد رسالة لحد."},
+      {en:"I'll call you back.", ar:"هرجع أكلمك.", pron:"آيل كول يو باك", note:"call back = يعيد الاتصال."},
+      {en:"Sorry, wrong number.", ar:"آسف، الرقم غلط.", pron:"سوري، رونج نَمبَر", note:"لما حد يغلط في الرقم."}
+    ],
+    quiz: [
+      {type:"mcq", q:"«Can I speak to Mr. Khaled?» معناها إيه؟", sub:"اختار المعنى الصح", options:["ممكن أكلم أستاذ خالد؟","مين خالد؟","خالد بيتكلم مع مين؟"], answer:0},
+      {type:"mcq", q:"مش سامع اللي بيقولوه في التليفون، تقول إيه؟", sub:"اختار الجملة الصح", options:["Sorry, I can't hear you.","Sorry, I can't see you.","Sorry, I'm late."], answer:0},
+      {type:"write", q:"ترجم الجملة للإنجليزي", sub:"I'll … you back. (هرجع أكلمك)", prompt:"هرجع أكلمك.", accept:["i'll call you back","i will call you back"]},
+      {type:"mcq", q:"«Hold on a second, please» معناها إيه؟", sub:"اختار المعنى الصح", options:["استنى لحظة لو سمحت","اقفل السكة لو سمحت","كلمني بعدين"], answer:0},
+      {type:"write", q:"ترجم الجملة للإنجليزي", sub:"Can you … that, please? (ممكن تعيد تاني لو سمحت؟)", prompt:"ممكن تعيد تاني لو سمحت؟", accept:["can you repeat that please","could you repeat that please","can you say that again please"]}
+    ]
+  },
+  {
+    id: "workmsg",
+    title: "رسايل شغل وكلام الزمايل",
+    sub: "إيميل قصير وchat مع زميل",
+    dialogue: [
+      {s:"الزميل", en:"Hi Fares, did you finish the attendance sheet?", ar:"أهلاً فارس، خلصت شيت الحضور؟"},
+      {s:"فارس", b:1, en:"Not yet. I'll send it before five.", ar:"لسه. هبعته قبل خمسة."},
+      {s:"الزميل", en:"Thanks. Could you also check the numbers?", ar:"شكراً. ممكن كمان تراجع الأرقام؟"},
+      {s:"فارس", b:1, en:"Sure. Should I send it to your email?", ar:"أكيد. أبعته على إيميلك؟"},
+      {s:"الزميل", en:"Yes, please. And tell me if you need help.", ar:"أيوه لو سمحت. وقولي لو محتاج مساعدة."},
+      {s:"فارس", b:1, en:"Thanks a lot. I'm working on it now.", ar:"شكراً جزيلاً. بشتغل عليه دلوقتي."},
+      {s:"الزميل", en:"Sorry, one more thing. How was your weekend?", ar:"آسف، حاجة كمان. الويك إند كان عامل إيه؟"},
+      {s:"فارس", b:1, en:"It was good, thanks. I stayed with my family.", ar:"كان حلو، شكراً. قعدت مع عيلتي."}
+    ],
+    phrases: [
+      {en:"I'll send it today.", ar:"هبعته النهاردة.", pron:"آيل سِند إت تُدي", note:"أقصر جملة تقفل بيها أي طلب شغل."},
+      {en:"Could you check this, please?", ar:"ممكن تراجع ده لو سمحت؟", pron:"كُد يو تشيك ذِس بليز", note:"Could you أأدب من Can you."},
+      {en:"I'm working on it now.", ar:"بشتغل عليه دلوقتي.", pron:"آيم ويركينج أون إت ناو", note:"working on = شغال على حاجة."},
+      {en:"Sorry for the delay.", ar:"آسف على التأخير.", pron:"سوري فور ذا دِيلي", note:"في الإيميل: Sorry for the late reply."},
+      {en:"Thanks for your help.", ar:"شكراً على مساعدتك.", pron:"ثانكس فور يور هيلپ", note:"أول خطوة في أي علاقة شغل كويسة."},
+      {en:"How was your weekend?", ar:"الويك إند كان عامل إيه؟", pron:"هاو واز يور ويك إند", note:"small talk قبل أي شغل. الرد: It was good, thanks."},
+      {en:"See you tomorrow.", ar:"أشوفك بكرة.", pron:"سي يو تُمرُو", note:"وداع بسيط بين الزمايل."},
+      {en:"Best regards,", ar:"مع أطيب التحيات،", pron:"بيست رِجاردز", note:"ب تقفل بيها أي إيميل شغل رسمي."}
+    ],
+    quiz: [
+      {type:"mcq", q:"«I'll send it today» معناها إيه؟", sub:"اختار المعنى الصح", options:["هبعته النهاردة","هبعته بكرة","وصلته النهاردة"], answer:0},
+      {type:"write", q:"ترجم الجملة للإنجليزي", sub:"Sorry for the … . (آسف على التأخير)", prompt:"آسف على التأخير.", accept:["sorry for the delay","sorry for the late reply"]},
+      {type:"mcq", q:"عايز تطلب من زميل يراجع حاجة، تقول إيه؟", sub:"اختار الجملة الصح", options:["Could you check this, please?","Could you eat this, please?","Could you buy this, please?"], answer:0},
+      {type:"mcq", q:"«I'm working on it now» معناها إيه؟", sub:"اختار الترجمة الصح", options:["بشتغل عليه دلوقتي","خلصته دلوقتي","هبدأه بكرة"], answer:0},
+      {type:"write", q:"ترجم الجملة للإنجليزي", sub:"… for your help. (شكراً على مساعدتك)", prompt:"شكراً على مساعدتك.", accept:["thanks for your help","thank you for your help"]}
+    ]
+  }
+];
+
+/* ================= حالة ================= */
+const KEY = "eng_a2_progress_v1";
+let state = {lessons:{}, words:{}, updated:0};
+try { const raw = localStorage.getItem(KEY); if (raw) state = Object.assign(state, JSON.parse(raw)); } catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+const AR = ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+const arNum = n => String(n);
+
+/* ================= صوت ================= */
+let voices = [];
+function loadVoices(){ try{ voices = window.speechSynthesis ? speechSynthesis.getVoices() : []; }catch(e){ voices = []; } }
+if (window.speechSynthesis){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+const canSpeak = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+
+function pickVoice(){
+  const en = voices.filter(v => /^en/i.test(v.lang));
+  if (!en.length) return null;
+  return en.find(v => /en-US/i.test(v.lang) && /google|samantha|natural/i.test(v.name))
+      || en.find(v => /en-US/i.test(v.lang))
+      || en.find(v => /en-GB/i.test(v.lang))
+      || en[0];
+}
+let currentBtn = null;
+function speak(text, rate, btn){
+  if (!canSpeak) return null;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US"; u.rate = rate || 0.9; u.pitch = 1;
+    const v = pickVoice(); if (v) u.voice = v;
+    if (currentBtn) currentBtn.classList.remove("playing");
+    if (btn){ btn.classList.add("playing"); currentBtn = btn; }
+    u.onend = u.onerror = () => { if (btn) btn.classList.remove("playing"); };
+    speechSynthesis.speak(u);
+    return u;
+  }catch(e){ return null; }
+}
+function speakQueue(lines, onLine){
+  if (!canSpeak) return;
+  let i = 0;
+  const next = () => {
+    if (i >= lines.length) { if (onLine) onLine(-1); return; }
+    const idx = i++;
+    if (onLine) onLine(idx);
+    const u = speak(lines[idx], 0.85, null);
+    if (!u) return;
+    u.onend = () => setTimeout(next, 350);
+    u.onerror = () => setTimeout(next, 350);
+  };
+  next();
+}
+
+/* ================= عناصر ================= */
+const $ = id => document.getElementById(id);
+const homeEl = $("home"), lessonEl = $("lesson");
+
+/* ================= الرئيسية ================= */
+function renderHome(){
+  const total = LESSONS.length;
+  const doneIds = LESSONS.filter(l => state.lessons[l.id] && state.lessons[l.id].done).map(l => l.id);
+  const doneCount = doneIds.length;
+  const learned = Object.keys(state.words).length;
+  const pct = Math.round((doneCount / total) * 100);
+
+  $("progBar").style.width = pct + "%";
+  $("progLabel").textContent = arNum(doneCount) + " من " + arNum(total) + " دروس";
+  $("statPhrases").textContent = arNum(learned);
+  $("statDone").textContent = arNum(doneCount);
+
+  const scores = LESSONS.map(l => state.lessons[l.id]).filter(x => x && typeof x.score === "number" && x.total);
+  if (scores.length){
+    const p = Math.round(scores.reduce((a,s) => a + s.score/s.total, 0) / scores.length * 100);
+    $("statScore").textContent = arNum(p) + "٪";
+  } else $("statScore").textContent = "—";
+
+  const list = $("lessonList"); list.innerHTML = "";
+  LESSONS.forEach((l, i) => {
+    const st = state.lessons[l.id];
+    const isDone = st && st.done;
+    const isNow = !isDone && !LESSONS.slice(0, i).some(x => !(state.lessons[x.id] && state.lessons[x.id].done));
+    const b = document.createElement("button");
+    b.className = "lesson" + (isDone ? " done" : "");
+    b.setAttribute("aria-label", "افتح درس " + l.title);
+    b.innerHTML =
+      '<div class="num">' + (isDone ? "✓" : arNum(i+1)) + '</div>' +
+      '<div class="txt"><b>' + l.title + '</b><small>' + l.phrases.length + ' جُمل · ' + l.dialogue.length + ' سطور حوار' +
+        (isDone && st && st.total ? ' · نتيجتك ' + st.score + '/' + st.total : ' · ' + l.sub) + '</small></div>' +
+      '<span class="chip ' + (isDone ? "done" : (isNow ? "now" : "new")) + '">' +
+        (isDone ? "خلصته" : (isNow ? "ابدأ" : "جديد")) + '</span>' +
+      '<span class="arrow">‹</span>';
+    b.onclick = () => openLesson(i);
+    list.appendChild(b);
+  });
+}
+
+/* ================= الدرس ================= */
+let cur = {index:0, quizIndex:0, score:0, answered:false};
+
+function openLesson(i){
+  cur = {index:i, quizIndex:0, score:0, answered:false};
+  const l = LESSONS[i];
+  homeEl.classList.add("hidden"); lessonEl.classList.remove("hidden");
+  window.scrollTo(0,0);
+  $("lesTitle").textContent = l.title;
+  $("lesSub").textContent = l.dialogue.length + " سطور حوار · " + l.phrases.length + " جُمل · " + l.quiz.length + " أسئلة";
+  $("dlgTitle").textContent = "الحوار";
+  $("dlgCount").textContent = l.dialogue.length + " سطور";
+  $("phCount").textContent = l.phrases.length + " جُمل";
+  $("quizWrap").classList.add("hidden");
+  $("resultWrap").classList.add("hidden");
+  $("dlgHead").classList.remove("hidden");
+  $("dlgCard").classList.remove("hidden");
+  $("phHead").classList.remove("hidden");
+  $("wordList").classList.remove("hidden");
+  $("miniBar").style.width = "8%";
+
+  const dbox = $("dlgList"); dbox.innerHTML = "";
+  l.dialogue.forEach((d, di) => {
+    const row = document.createElement("div");
+    row.className = "dlg-line";
+    row.setAttribute("data-line", di);
+    row.innerHTML =
+      '<div class="who' + (d.b ? " b" : "") + '">' + esc(d.s) + '</div>' +
+      '<div class="dlg-body"><div class="dlg-en en">' + esc(d.en) + '</div><div class="dlg-ar">' + esc(d.ar) + '</div></div>' +
+      (canSpeak ? '<button class="speak small" data-say="' + escAttr(d.en) + '" aria-label="اسمع السطر">🔈</button>' : '');
+    dbox.appendChild(row);
+  });
+
+  const box = $("wordList"); box.innerHTML = "";
+  l.phrases.forEach((w) => {
+    const card = document.createElement("div");
+    card.className = "word";
+    card.innerHTML =
+      '<div class="word-top">' +
+        '<div class="word-en"><div class="phrase-en en">' + esc(w.en) + '</div>' +
+          '<div class="pron">نطق: ' + esc(w.pron) + '</div></div>' +
+        (canSpeak ? '<button class="speak" data-say="' + escAttr(w.en) + '" aria-label="اسمع ' + escAttr(w.en) + '">🔊</button>' : '') +
+      '</div>' +
+      '<div class="word-ar" style="margin-top:6px">' + esc(w.ar) + '</div>' +
+      (w.note ? '<div class="phrase-note">' + esc(w.note) + '</div>' : '');
+    box.appendChild(card);
+  });
+  if (!canSpeak){
+    const n = document.createElement("p");
+    n.className = "offline-note";
+    n.textContent = "الصوت مش متاح على المتصفح ده — اقرا النطق المكتوب بالعربي.";
+    box.appendChild(n);
+  }
+
+  const btn = document.createElement("button");
+  btn.className = "btn";
+  btn.textContent = "خلصت الجُمل — ابدأ التمرين";
+  btn.onclick = startQuiz;
+  box.appendChild(btn);
+
+  const markLine = idx => {
+    dbox.querySelectorAll(".dlg-line").forEach(el => el.classList.remove("on"));
+    if (idx >= 0){
+      const el = dbox.querySelector('.dlg-line[data-line="' + idx + '"]');
+      if (el) el.classList.add("on");
+    }
+  };
+  $("playAll").onclick = () => {
+    if (!canSpeak) return;
+    speakQueue(l.dialogue.map(d => d.en), markLine);
+  };
+
+  if (canSpeak){
+    box.querySelectorAll("[data-say]").forEach(b => {
+      b.onclick = () => speak(b.getAttribute("data-say"), 0.85, b);
+    });
+    dbox.querySelectorAll("[data-say]").forEach(b => {
+      b.onclick = () => speak(b.getAttribute("data-say"), 0.85, b);
+    });
+  }
+}
+
+function startQuiz(){
+  cur.quizIndex = 0; cur.score = 0;
+  $("wordList").classList.add("hidden");
+  $("phHead").classList.add("hidden");
+  $("dlgHead").classList.add("hidden");
+  $("dlgCard").classList.add("hidden");
+  $("quizWrap").classList.remove("hidden");
+  $("miniBar").style.width = "45%";
+  renderQuestion();
+  window.scrollTo(0, 0);
+}
+
+function renderQuestion(){
+  const l = LESSONS[cur.index];
+  const q = l.quiz[cur.quizIndex];
+  const box = $("quizBox");
+  box.innerHTML = "";
+  const card = document.createElement("div");
+  card.className = "card quiz-card";
+  const head = '<div class="q-head"><span>سؤال ' + arNum(cur.quizIndex+1) + ' من ' + arNum(l.quiz.length) + '</span>' +
+               '<span>النقاط: ' + arNum(cur.score) + '</span></div>';
+
+  if (q.type === "mcq"){
+    card.innerHTML = head + '<p class="q-text">' + esc(q.q) + '</p>' +
+      '<p class="q-sub">' + esc(q.sub||"") + '</p>';
+    const wrap = document.createElement("div");
+    q.options.forEach((opt, oi) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.textContent = opt;
+      b.onclick = () => answerMcq(b, oi, q.answer, card, q);
+      wrap.appendChild(b);
+    });
+    card.appendChild(wrap);
+  } else {
+    card.innerHTML = head + '<p class="q-text">' + esc(q.q) + '</p>' +
+      '<p class="q-sub">' + esc(q.prompt||"") + ' — <span class="en" style="color:#8a8271">' + esc(q.sub||"") + '</span></p>';
+    const inp = document.createElement("input");
+    inp.className = "input"; inp.type = "text"; inp.placeholder = "اكتب بالإنجليزي…";
+    inp.autocapitalize = "off"; inp.autocomplete = "off"; inp.spellcheck = false;
+    inp.setAttribute("dir","ltr");
+    const btn = document.createElement("button");
+    btn.className = "btn"; btn.textContent = "تحقّق من الإجابة";
+    const fb = document.createElement("div");
+    fb.className = "fb";
+    const submit = () => {
+      if (cur.answered) return;
+      const val = normalize(inp.value);
+      if (!val) { inp.focus(); return; }
+      cur.answered = true;
+      inp.disabled = true; btn.disabled = true;
+      const ok = q.accept.some(a => normalize(a) === val);
+      if (ok){ cur.score++; fb.className = "fb show ok"; fb.innerHTML = "✓ صح كده. <b class='en'>" + esc(q.accept[0]) + "</b>"; }
+      else { fb.className = "fb show no"; fb.innerHTML = "✗ الإجابة الصح: <b class='en'>" + esc(q.accept[0]) + "</b>"; }
+      card.appendChild(fb);
+      nextButton(card);
+    };
+    btn.onclick = submit;
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") submit(); });
+    card.appendChild(inp); card.appendChild(btn);
+    setTimeout(() => inp.focus(), 150);
+  }
+  box.appendChild(card);
+}
+
+function answerMcq(btn, chosen, correct, card, q){
+  if (cur.answered) return;
+  cur.answered = true;
+  const opts = card.querySelectorAll(".opt");
+  opts.forEach((o, i) => {
+    o.disabled = true;
+    if (i === correct){ o.classList.add("correct"); o.innerHTML = o.textContent + '<span class="mk">✓</span>'; }
+    if (i === chosen && chosen !== correct){ o.classList.add("wrong"); o.innerHTML = o.textContent + '<span class="mk">✗</span>'; }
+  });
+  const fb = document.createElement("div");
+  if (chosen === correct){ cur.score++; fb.className = "fb show ok"; fb.textContent = "✓ صح."; }
+  else { fb.className = "fb show no"; fb.textContent = "✗ الإجابة الصح: " + q.options[q.answer]; }
+  card.appendChild(fb);
+  nextButton(card);
+}
+
+function nextButton(card){
+  const last = cur.quizIndex >= LESSONS[cur.index].quiz.length - 1;
+  const b = document.createElement("button");
+  b.className = "btn" + (last ? " amber" : "");
+  b.textContent = last ? "شوف النتيجة" : "السؤال اللي بعده";
+  b.onclick = () => {
+    cur.answered = false;
+    if (last){ finishLesson(); }
+    else { cur.quizIndex++; renderQuestion(); }
+  };
+  card.appendChild(b);
+}
+
+function finishLesson(){
+  const l = LESSONS[cur.index];
+  const total = l.quiz.length;
+  const score = cur.score;
+  const pct = Math.round(score/total*100);
+  state.lessons[l.id] = {done:true, score:score, total:total, date:new Date().toISOString()};
+  l.phrases.forEach(w => { state.words[w.en] = 1; });
+  state.updated = Date.now(); save();
+
+  $("quizWrap").classList.add("hidden");
+  const res = $("resultWrap"); res.classList.remove("hidden");
+  $("miniBar").style.width = "100%";
+  $("resScore").textContent = arNum(score) + " / " + arNum(total);
+  $("resPct").textContent = arNum(pct) + "٪ إجابات صح · " + arNum(l.phrases.length) + " جُمل";
+  let emoji = "🎉", title = "تمام كده!", msg = "كرّر الدرس بكرة الصبح وثبّت الجُمل.";
+  if (pct === 100){ emoji = "🏆"; title = "كامل العدد!"; msg = "كل الإجابات صح. الدرس ده بقى ليك."; }
+  else if (pct >= 60){ emoji = "👏"; title = "شغل حلو"; msg = "راجع الجُمل اللي غلطت فيها ودوس «أعد الدرس»."; }
+  else { emoji = "💪"; title = "محاولة كويسة"; msg = "الدرس ده محتاج لفة تانية — اسمع الحوار تاني وجرّب."; }
+  $("resEmoji").textContent = emoji;
+  $("resTitle").textContent = title;
+  $("resMsg").textContent = msg;
+
+  const next = LESSONS[cur.index + 1];
+  const nb = $("nextBtn");
+  if (next){ nb.classList.remove("hidden"); nb.textContent = "الدرس اللي بعده: " + next.title; nb.onclick = () => openLesson(cur.index + 1); }
+  else { nb.classList.add("hidden"); }
+  $("againBtn").onclick = () => openLesson(cur.index);
+  $("homeBtn").onclick = goHome;
+  window.scrollTo(0, 0);
+}
+
+/* ================= أدوات ================= */
+function normalize(s){
+  return String(s||"").toLowerCase()
+    .replace(/[’']/g,"'")
+    .replace(/[.,!?؟،…]/g,"")
+    .replace(/\s+/g," ")
+    .trim();
+}
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function escAttr(s){ return esc(s).replace(/"/g,"&quot;"); }
+
+function goHome(){
+  lessonEl.classList.add("hidden");
+  homeEl.classList.remove("hidden");
+  try{ speechSynthesis.cancel(); }catch(e){}
+  renderHome();
+  window.scrollTo(0,0);
+}
+
+$("backBtn").onclick = goHome;
+$("listBtn").onclick = () => {
+  $("quizWrap").classList.add("hidden");
+  $("resultWrap").classList.add("hidden");
+  $("dlgHead").classList.remove("hidden");
+  $("dlgCard").classList.remove("hidden");
+  $("phHead").classList.remove("hidden");
+  $("wordList").classList.remove("hidden");
+  $("miniBar").style.width = "8%";
+  window.scrollTo(0, 0);
+};
+
+/* ================= تشغيل ================= */
+renderHome();
+
+if ("serviceWorker" in navigator){
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
